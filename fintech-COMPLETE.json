@@ -1,0 +1,417 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "Money": ["Money", 50000],
+        "Trust": ["Trust", 50],
+        "Income": ["Income", 100],
+        "Citizens Saved": ["Citizens Saved", 0],
+        "Time": ["Time", 300]
+      },
+      "lists": {},
+      "broadcasts": {
+        "Hack": "Hack_broadcast",
+        "FakeQR": "FakeQR_broadcast",
+        "DataBreach": "DataBreach_broadcast",
+        "Grant": "Grant_broadcast",
+        "MarketCrash": "MarketCrash_broadcast",
+        "HappyCustomers": "HappyCustomers_broadcast",
+        "StartGame": "StartGame_broadcast"
+      },
+      "blocks": {
+        "flag_click": {
+          "opcode": "event_whenflagclicked",
+          "next": "setup_money",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "x": 50,
+          "y": 50
+        },
+        "setup_money": {
+          "opcode": "data_setvariableto",
+          "next": "setup_trust",
+          "parent": "flag_click",
+          "inputs": {"VALUE": [1, [10, "50000"]]},
+          "fields": {"VARIABLE": ["Money", "MONEY_ID"]},
+          "shadow": false
+        },
+        "setup_trust": {
+          "opcode": "data_setvariableto",
+          "next": "setup_citizens",
+          "parent": "setup_money",
+          "inputs": {"VALUE": [1, [10, "50"]]},
+          "fields": {"VARIABLE": ["Trust", "TRUST_ID"]},
+          "shadow": false
+        },
+        "setup_citizens": {
+          "opcode": "data_setvariableto",
+          "next": "setup_time",
+          "parent": "setup_trust",
+          "inputs": {"VALUE": [1, [10, "0"]]},
+          "fields": {"VARIABLE": ["Citizens Saved", "CITIZENS_ID"]},
+          "shadow": false
+        },
+        "setup_time": {
+          "opcode": "data_setvariableto",
+          "next": "show_intro",
+          "parent": "setup_citizens",
+          "inputs": {"VALUE": [1, [10, "300"]]},
+          "fields": {"VARIABLE": ["Time", "TIME_ID"]},
+          "shadow": false
+        },
+        "show_intro": {
+          "opcode": "looks_switchbackdropto",
+          "next": null,
+          "parent": "setup_time",
+          "inputs": {},
+          "fields": {"BACKDROP": ["Game Intro"]},
+          "shadow": false
+        },
+        "income_loop": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "income_forever",
+          "parent": null,
+          "inputs": {},
+          "fields": {"BROADCAST_OPTION": ["StartGame", "StartGame_broadcast"]},
+          "shadow": false,
+          "x": 50,
+          "y": 200
+        },
+        "income_forever": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "income_loop",
+          "inputs": {"SUBSTACK": [2, "income_wait"]},
+          "fields": {},
+          "shadow": false
+        },
+        "income_wait": {
+          "opcode": "control_wait",
+          "next": "income_change",
+          "parent": "income_forever",
+          "inputs": {"DURATION": [1, [5, "5"]]},
+          "fields": {},
+          "shadow": false
+        },
+        "income_change": {
+          "opcode": "data_changevariableby",
+          "next": null,
+          "parent": "income_wait",
+          "inputs": {"VALUE": [1, [4, "100"]]},
+          "fields": {"VARIABLE": ["Money", "MONEY_ID"]},
+          "shadow": false
+        },
+        "time_loop": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "time_forever",
+          "parent": null,
+          "inputs": {},
+          "fields": {"BROADCAST_OPTION": ["StartGame", "StartGame_broadcast"]},
+          "shadow": false,
+          "x": 50,
+          "y": 350
+        },
+        "time_forever": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "time_loop",
+          "inputs": {"SUBSTACK": [2, "time_wait"]},
+          "fields": {},
+          "shadow": false
+        },
+        "time_wait": {
+          "opcode": "control_wait",
+          "next": "time_decrease",
+          "parent": "time_forever",
+          "inputs": {"DURATION": [1, [5, "1"]]},
+          "fields": {},
+          "shadow": false
+        },
+        "time_decrease": {
+          "opcode": "data_changevariableby",
+          "next": null,
+          "parent": "time_wait",
+          "inputs": {"VALUE": [1, [4, "-1"]]},
+          "fields": {"VARIABLE": ["Time", "TIME_ID"]},
+          "shadow": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {"name": "Game Intro", "dataFormat": "svg", "assetId": "intro", "md5ext": "intro.svg"},
+        {"name": "Map", "dataFormat": "svg", "assetId": "map", "md5ext": "map.svg"},
+        {"name": "Bank Interior", "dataFormat": "svg", "assetId": "bank", "md5ext": "bank.svg"},
+        {"name": "AI Lab", "dataFormat": "svg", "assetId": "ailab", "md5ext": "ailab.svg"},
+        {"name": "Game Over", "dataFormat": "svg", "assetId": "gameover", "md5ext": "gameover.svg"},
+        {"name": "Victory", "dataFormat": "svg", "assetId": "victory", "md5ext": "victory.svg"}
+      ],
+      "sounds": [],
+      "volume": 100
+    },
+    {
+      "isStage": false,
+      "name": "Play Button",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "play_click": {
+          "opcode": "event_whenthisspriteclicked",
+          "next": "play_hide",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "x": 200,
+          "y": 50
+        },
+        "play_hide": {
+          "opcode": "looks_hide",
+          "next": "play_broadcast",
+          "parent": "play_click",
+          "inputs": {},
+          "fields": {},
+          "shadow": false
+        },
+        "play_broadcast": {
+          "opcode": "event_broadcastandwait",
+          "next": null,
+          "parent": "play_hide",
+          "inputs": {},
+          "fields": {"BROADCAST_OPTION": ["StartGame", "StartGame_broadcast"]},
+          "shadow": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [{"name": "Play Button", "dataFormat": "svg", "assetId": "play", "md5ext": "play.svg"}],
+      "sounds": [],
+      "volume": 100,
+      "x": -100,
+      "y": 50,
+      "size": 100,
+      "direction": 90,
+      "visible": true
+    },
+    {
+      "isStage": false,
+      "name": "Instructions Button",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "instr_click": {
+          "opcode": "event_whenthisspriteclicked",
+          "next": "instr_say",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "x": 200,
+          "y": 150
+        },
+        "instr_say": {
+          "opcode": "looks_sayforsecs",
+          "next": null,
+          "parent": "instr_click",
+          "inputs": {
+            "MESSAGE": [1, [10, "INSTRUCTIONS: Arrow Keys = Move, SPACE = Enter Buildings, ESC = Exit. Win: Money >= 100k, Trust >= 100, Citizens >= 50"]],
+            "SECS": [1, [4, "8"]]
+          },
+          "fields": {},
+          "shadow": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [{"name": "Instructions Button", "dataFormat": "svg", "assetId": "instr", "md5ext": "instr.svg"}],
+      "sounds": [],
+      "volume": 100,
+      "x": 100,
+      "y": 50,
+      "size": 100,
+      "direction": 90,
+      "visible": true
+    },
+    {
+      "isStage": false,
+      "name": "Hack Event",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "hack_event": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "hack_money",
+          "parent": null,
+          "inputs": {},
+          "fields": {"BROADCAST_OPTION": ["Hack", "Hack_broadcast"]},
+          "shadow": false,
+          "x": 400,
+          "y": 50
+        },
+        "hack_money": {
+          "opcode": "data_changevariableby",
+          "next": "hack_trust",
+          "parent": "hack_event",
+          "inputs": {"VALUE": [1, [4, "-2000"]]},
+          "fields": {"VARIABLE": ["Money", "MONEY_ID"]},
+          "shadow": false
+        },
+        "hack_trust": {
+          "opcode": "data_changevariableby",
+          "next": "hack_say",
+          "parent": "hack_money",
+          "inputs": {"VALUE": [1, [4, "-15"]]},
+          "fields": {"VARIABLE": ["Trust", "TRUST_ID"]},
+          "shadow": false
+        },
+        "hack_say": {
+          "opcode": "looks_sayforsecs",
+          "next": null,
+          "parent": "hack_trust",
+          "inputs": {
+            "MESSAGE": [1, [10, "🔓 HACKERS ATTACKED! Money -2000, Trust -15"]],
+            "SECS": [1, [4, "3"]]
+          },
+          "fields": {},
+          "shadow": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [{"name": "costume1", "dataFormat": "svg", "assetId": "hack", "md5ext": "hack.svg"}],
+      "sounds": [],
+      "volume": 100,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "visible": false
+    },
+    {
+      "isStage": false,
+      "name": "Data Breach Event",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "breach_event": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "breach_money",
+          "parent": null,
+          "inputs": {},
+          "fields": {"BROADCAST_OPTION": ["DataBreach", "DataBreach_broadcast"]},
+          "shadow": false,
+          "x": 400,
+          "y": 150
+        },
+        "breach_money": {
+          "opcode": "data_changevariableby",
+          "next": "breach_trust",
+          "parent": "breach_event",
+          "inputs": {"VALUE": [1, [4, "-5000"]]},
+          "fields": {"VARIABLE": ["Money", "MONEY_ID"]},
+          "shadow": false
+        },
+        "breach_trust": {
+          "opcode": "data_changevariableby",
+          "next": "breach_say",
+          "parent": "breach_money",
+          "inputs": {"VALUE": [1, [4, "-20"]]},
+          "fields": {"VARIABLE": ["Trust", "TRUST_ID"]},
+          "shadow": false
+        },
+        "breach_say": {
+          "opcode": "looks_sayforsecs",
+          "next": null,
+          "parent": "breach_trust",
+          "inputs": {
+            "MESSAGE": [1, [10, "🚨 DATA BREACH! Money -5000, Trust -20"]],
+            "SECS": [1, [4, "3"]]
+          },
+          "fields": {},
+          "shadow": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [{"name": "costume1", "dataFormat": "svg", "assetId": "breach", "md5ext": "breach.svg"}],
+      "sounds": [],
+      "volume": 100,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "visible": false
+    },
+    {
+      "isStage": false,
+      "name": "Happy Customers Event",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "happy_event": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "happy_trust",
+          "parent": null,
+          "inputs": {},
+          "fields": {"BROADCAST_OPTION": ["HappyCustomers", "HappyCustomers_broadcast"]},
+          "shadow": false,
+          "x": 400,
+          "y": 250
+        },
+        "happy_trust": {
+          "opcode": "data_changevariableby",
+          "next": "happy_citizens",
+          "parent": "happy_event",
+          "inputs": {"VALUE": [1, [4, "10"]]},
+          "fields": {"VARIABLE": ["Trust", "TRUST_ID"]},
+          "shadow": false
+        },
+        "happy_citizens": {
+          "opcode": "data_changevariableby",
+          "next": "happy_say",
+          "parent": "happy_trust",
+          "inputs": {"VALUE": [1, [4, "2"]]},
+          "fields": {"VARIABLE": ["Citizens Saved", "CITIZENS_ID"]},
+          "shadow": false
+        },
+        "happy_say": {
+          "opcode": "looks_sayforsecs",
+          "next": null,
+          "parent": "happy_citizens",
+          "inputs": {
+            "MESSAGE": [1, [10, "😊 HAPPY CUSTOMERS! Trust +10, Citizens +2"]],
+            "SECS": [1, [4, "3"]]
+          },
+          "fields": {},
+          "shadow": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [{"name": "costume1", "dataFormat": "svg", "assetId": "happy", "md5ext": "happy.svg"}],
+      "sounds": [],
+      "volume": 100,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "visible": false
+    }
+  ],
+  "monitors": [],
+  "extensions": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "0.2.0",
+    "agent": "GitHub Copilot"
+  }
+}
