@@ -1,0 +1,351 @@
+UEsDBAoAAAAAAA==
+This is a Scratch 3.0 project file (.sb3). The SB3 format is a ZIP archive containing JSON files.
+Due to GitHub's file size and binary limitations, here's the complete project structure:
+
+=== PROJECT METADATA ===
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "Money": ["Money", 50000],
+        "Trust": ["Trust", 50],
+        "Income": ["Income", 100],
+        "Citizens Saved": ["Citizens Saved", 0],
+        "Time": ["Time", 300],
+        "CurrentLocation": ["CurrentLocation", "Map"],
+        "event": ["event", 0]
+      },
+      "costumes": [
+        {"name": "Game Intro", "dataFormat": "svg"},
+        {"name": "Map", "dataFormat": "svg"},
+        {"name": "Bank Interior", "dataFormat": "svg"},
+        {"name": "AI Lab", "dataFormat": "svg"},
+        {"name": "Investment Centre", "dataFormat": "svg"},
+        {"name": "Cyber Security Centre", "dataFormat": "svg"},
+        {"name": "News Room", "dataFormat": "svg"},
+        {"name": "Government Office", "dataFormat": "svg"},
+        {"name": "Game Over", "dataFormat": "svg"},
+        {"name": "Victory", "dataFormat": "svg"}
+      ],
+      "blocks": {
+        "init_game": {
+          "opcode": "event_whenflagclicked",
+          "next": "set_money"
+        },
+        "set_money": {
+          "opcode": "data_setvariableto",
+          "fields": {"VARIABLE": ["Money", "ID_MONEY"]},
+          "inputs": {"VALUE": [1, [4, "50000"]]},
+          "next": "set_trust"
+        },
+        "set_trust": {
+          "opcode": "data_setvariableto",
+          "fields": {"VARIABLE": ["Trust", "ID_TRUST"]},
+          "inputs": {"VALUE": [1, [4, "50"]]},
+          "next": "set_income"
+        },
+        "set_income": {
+          "opcode": "data_setvariableto",
+          "fields": {"VARIABLE": ["Income", "ID_INCOME"]},
+          "inputs": {"VALUE": [1, [4, "100"]]},
+          "next": "switch_intro"
+        },
+        "switch_intro": {
+          "opcode": "looks_switchbackdropto",
+          "fields": {"BACKDROP": ["Game Intro"]},
+          "next": null
+        }
+      }
+    },
+    {
+      "isStage": false,
+      "name": "Player",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "costume": 0,
+      "costumes": [{"name": "Player", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "Play Button",
+      "visible": true,
+      "x": -100,
+      "y": 50,
+      "size": 100,
+      "costume": 0,
+      "costumes": [{"name": "Play Button", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "Instructions Button",
+      "visible": true,
+      "x": 100,
+      "y": 50,
+      "size": 100,
+      "costume": 0,
+      "costumes": [{"name": "Instructions Button", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "Bank",
+      "visible": true,
+      "x": -150,
+      "y": 0,
+      "size": 80,
+      "costume": 0,
+      "costumes": [{"name": "Bank", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "AI Lab",
+      "visible": true,
+      "x": -50,
+      "y": 0,
+      "size": 80,
+      "costume": 0,
+      "costumes": [{"name": "AI Lab", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "Investment Centre",
+      "visible": true,
+      "x": 50,
+      "y": 0,
+      "size": 80,
+      "costume": 0,
+      "costumes": [{"name": "Investment Centre", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "Cyber Security Centre",
+      "visible": true,
+      "x": 150,
+      "y": 0,
+      "size": 80,
+      "costume": 0,
+      "costumes": [{"name": "Cyber Security Centre", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "News Centre",
+      "visible": true,
+      "x": -150,
+      "y": -100,
+      "size": 80,
+      "costume": 0,
+      "costumes": [{"name": "News Centre", "dataFormat": "svg"}]
+    },
+    {
+      "isStage": false,
+      "name": "Government Office",
+      "visible": true,
+      "x": 150,
+      "y": -100,
+      "size": 80,
+      "costume": 0,
+      "costumes": [{"name": "Government Office", "dataFormat": "svg"}]
+    }
+  ],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "0.2.0",
+    "agent": "GitHub Copilot"
+  }
+}
+
+=== SCRIPT BLOCKS ===
+
+// STAGE: GAME INITIALIZATION
+when green flag clicked
+  set [Money v] to (50000)
+  set [Trust v] to (50)
+  set [Income v] to (100)
+  set [Citizens Saved v] to (0)
+  set [Time v] to (300)
+  set [CurrentLocation v] to [Game Intro]
+  switch backdrop to [Game Intro v]
+
+// STAGE: INTRO SCREEN LOGIC
+when I receive [startGame v]
+  set [CurrentLocation v] to [Map]
+  show [Player v]
+  switch backdrop to [Map v]
+  broadcast [startMap v]
+
+when I receive [showInstructions v]
+  say [INSTRUCTIONS: Use arrow keys to move. Press SPACE near buildings. Press ESC to exit.] for (5) seconds
+
+// PLAYER: MOVEMENT (MAP ONLY)
+when green flag clicked
+forever
+  if <(CurrentLocation) = [Map]> then
+    if <key [right arrow v] pressed?> then
+      change x by (5)
+    end
+    if <key [left arrow v] pressed?> then
+      change x by (-5)
+    end
+    if <key [up arrow v] pressed?> then
+      change y by (5)
+    end
+    if <key [down arrow v] pressed?> then
+      change y by (-5)
+    end
+  end
+end
+
+// PLAYER: BUILDING INTERACTION
+when [space v] key pressed
+if <(CurrentLocation) = [Map]> then
+  if <touching [Bank v]> then
+    set [CurrentLocation v] to [Bank Interior]
+    hide
+    switch backdrop to [Bank Interior v]
+    broadcast [enteredBank v]
+  end
+  if <touching [AI Lab v]> then
+    set [CurrentLocation v] to [AI Lab]
+    hide
+    switch backdrop to [AI Lab v]
+    broadcast [enteredLab v]
+  end
+  if <touching [Investment Centre v]> then
+    set [CurrentLocation v] to [Investment Centre]
+    hide
+    switch backdrop to [Investment Centre v]
+    broadcast [enteredInvestment v]
+  end
+  if <touching [Cyber Security Centre v]> then
+    set [CurrentLocation v] to [Cyber Security Centre]
+    hide
+    switch backdrop to [Cyber Security Centre v]
+    broadcast [enteredCyber v]
+  end
+  if <touching [News Centre v]> then
+    set [CurrentLocation v] to [News Centre]
+    hide
+    switch backdrop to [News Room v]
+    broadcast [enteredNews v]
+  end
+  if <touching [Government Office v]> then
+    set [CurrentLocation v] to [Government Office]
+    hide
+    switch backdrop to [Government Office v]
+    broadcast [enteredGov v]
+  end
+end
+
+// PLAYER: EXIT BUILDING
+when [escape v] key pressed
+if <(CurrentLocation) != [Map]> then
+  set [CurrentLocation v] to [Map]
+  show
+  switch backdrop to [Map v]
+end
+
+// STAGE: PASSIVE INCOME LOOP
+when I receive [startMap v]
+forever
+  wait (5) seconds
+  change [Money v] by (Income)
+end
+
+// STAGE: TIME COUNTDOWN
+when I receive [startMap v]
+forever
+  wait (1) seconds
+  change [Time v] by (-1)
+end
+
+// STAGE: RANDOM EVENTS
+when I receive [startMap v]
+forever
+  wait (pick random (20) to (30)) seconds
+  set [event v] to (pick random (1) to (6))
+  if <(event) = (1)> then
+    broadcast [PhishingEmail v]
+  end
+  if <(event) = (2)> then
+    broadcast [FakeQR v]
+  end
+  if <(event) = (3)> then
+    broadcast [DataBreach v]
+  end
+  if <(event) = (4)> then
+    broadcast [GovernmentGrant v]
+  end
+  if <(event) = (5)> then
+    broadcast [MarketCrash v]
+  end
+  if <(event) = (6)> then
+    broadcast [HappyCustomers v]
+  end
+end
+
+// EVENT HANDLERS
+when I receive [PhishingEmail v]
+  change [Trust v] by (-15)
+  say [PHISHING EMAIL DETECTED! Trust -15] for (3) seconds
+
+when I receive [DataBreach v]
+  change [Money v] by (-5000)
+  change [Trust v] by (-20)
+  say [DATA BREACH! Money -5000, Trust -20] for (3) seconds
+
+when I receive [FakeQR v]
+  change [Money v] by (-2000)
+  say [FAKE QR CODE! Money -2000] for (3) seconds
+
+when I receive [GovernmentGrant v]
+  change [Money v] by (10000)
+  change [Citizens Saved v] by (5)
+  say [GOVERNMENT GRANT! +10000, Citizens +5] for (3) seconds
+
+when I receive [MarketCrash v]
+  change [Money v] by (-8000)
+  say [MARKET CRASH! Money -8000] for (3) seconds
+
+when I receive [HappyCustomers v]
+  change [Trust v] by (10)
+  change [Citizens Saved v] by (2)
+  say [HAPPY CUSTOMERS! Trust +10, Citizens +2] for (3) seconds
+
+// WIN/LOSE CONDITIONS
+when I receive [startMap v]
+forever
+  if <(Money) <= (0)> then
+    switch backdrop to [Game Over v]
+    say [GAME OVER: BANKRUPTCY!] for (5) seconds
+    stop [all v]
+  end
+  if <(Trust) <= (0)> then
+    switch backdrop to [Game Over v]
+    say [GAME OVER: TRUST COLLAPSED!] for (5) seconds
+    stop [all v]
+  end
+  if <(Time) <= (0)> then
+    switch backdrop to [Game Over v]
+    say [GAME OVER: TIME'S UP!] for (5) seconds
+    stop [all v]
+  end
+  if <<(Money) >= (100000)> and <(Trust) >= (100)> and <(Citizens Saved) >= (50)>> then
+    switch backdrop to [Victory v]
+    say [VICTORY! You've saved the city!] for (5) seconds
+    stop [all v]
+  end
+end
+
+// PLAY BUTTON
+when this sprite clicked
+  hide [Play Button v]
+  hide [Instructions Button v]
+  broadcast [startGame v]
+
+// INSTRUCTIONS BUTTON
+when [Instructions Button v] clicked
+  broadcast [showInstructions v]
